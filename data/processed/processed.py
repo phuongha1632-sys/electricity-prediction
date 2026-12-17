@@ -18,8 +18,7 @@ def load_raw_csv(raw_dir: Path) -> pd.DataFrame:
 def normalize_for_dl(
     df: pd.DataFrame,
     cols: tuple[str, ...] = ("Energy_Consumption_kWh", "Peak_Hours_Usage_kWh"),
-    method: str = "minmax",
-) -> pd.DataFrame:
+    method: str = "minmax",) -> pd.DataFrame:
     """Chuẩn hóa các cột tiêu thụ điện phục vụ Deep Learning."""
     dl_df = df.copy()
     target_cols = [c for c in cols if c in dl_df.columns]
